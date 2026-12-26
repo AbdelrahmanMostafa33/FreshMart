@@ -1,16 +1,24 @@
-# Python virtual environment
-backend/venv/
+
+# Python virtual environments
+venv/
+.venv/
+**/venv/
+**/.venv/
 
 # Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
 
 # SQLite database
-backend/freshmart.db
-backend/*.db
+*.db
+*.sqlite3
 
 # Environment variables
-backend/.env
+.env
+.env.*
+!.env.example
 
 # Flutter
 mobile/.dart_tool/
