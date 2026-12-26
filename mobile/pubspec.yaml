@@ -4,16 +4,18 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: '>=3.13.0 <4.0.0'
+  flutter: '>=3.47.0'
 
 dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.6
   http: ^1.2.0                    # API calls to FastAPI
-  google_fonts: ^8.1.0            # Epilogue + Work Sans
-  cached_network_image: ^3.3.1    # Smart image loading + fallback
+  google_fonts: ^9.0.0           # Epilogue + Work Sans
+  cached_network_image: ^4.1.2   # Smart image loading + fallback
   intl: ^0.20.2                   # Currency formatting
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:
