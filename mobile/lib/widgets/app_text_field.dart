@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../theme/app_theme.dart';
 
 class AppTextField extends StatelessWidget {
@@ -11,6 +12,11 @@ class AppTextField extends StatelessWidget {
   final String? prefixText;
   final IconData? prefixIcon;
   final Widget? suffix;
+  final FormFieldValidator<String>? validator;
+  final List<String>? autofillHints;
+  final TextInputAction? textInputAction;
+  final TextCapitalization textCapitalization;
+  final ValueChanged<String>? onFieldSubmitted;
 
   const AppTextField({
     super.key,
@@ -23,6 +29,11 @@ class AppTextField extends StatelessWidget {
     this.prefixText,
     this.prefixIcon,
     this.suffix,
+    this.validator,
+    this.autofillHints,
+    this.textInputAction,
+    this.textCapitalization = TextCapitalization.none,
+    this.onFieldSubmitted,
   });
 
   @override
@@ -31,16 +42,24 @@ class AppTextField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (label != null) ...[
-          Text(label!.toUpperCase(),
-              style: AppTextStyles.labelBold
-                  .copyWith(color: AppColors.onSurfaceVariant)),
+          Text(
+            label!.toUpperCase(),
+            style: AppTextStyles.labelBold.copyWith(
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
           const SizedBox(height: AppSpacing.xs),
         ],
-        TextField(
+        TextFormField(
           controller: controller,
           keyboardType: keyboardType,
           obscureText: obscureText,
           maxLines: obscureText ? 1 : maxLines,
+          validator: validator,
+          autofillHints: autofillHints,
+          textInputAction: textInputAction,
+          textCapitalization: textCapitalization,
+          onFieldSubmitted: onFieldSubmitted,
           style: AppTextStyles.bodyMd,
           decoration: InputDecoration(
             hintText: hint,

@@ -66,8 +66,16 @@ class _ManageProductsScreenState extends State<ManageProductsScreen> {
           onPressed: () {},
         ),
         trailing: IconButton(
-          icon: const Icon(Icons.power_settings_new, color: Colors.white),
-          onPressed: () => Navigator.pushReplacementNamed(context, '/login'),
+          tooltip: 'Sign out',
+          icon: const Icon(Icons.logout, color: Colors.white),
+          onPressed: () {
+            Session.signOut();
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              '/login',
+              (route) => false,
+            );
+          },
         ),
       ),
       body: RefreshIndicator(

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../config/session.dart';
 import '../../models/product.dart';
 import '../../services/cart_service.dart';
@@ -31,7 +32,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _addToCart(Product p) async {
     try {
       await CartService.addToCart(
-          userId: Session.currentUserId, productId: p.id);
+        userId: Session.currentUserId,
+        productId: p.id,
+      );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -69,19 +72,18 @@ class _HomeScreenState extends State<HomeScreen> {
     );
 
     if (shouldLogout == true && mounted) {
-      Navigator.pushNamedAndRemoveUntil(
-        context,
-        '/login',
-            (route) => false,
-      );
+      Session.signOut();
+      Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
     }
   }
 
   List<Product> _filter(List<Product> all) {
     return all.where((p) {
-      final matchesCat = _selectedCategory == 'All' ||
+      final matchesCat =
+          _selectedCategory == 'All' ||
           p.category?.toLowerCase() == _selectedCategory.toLowerCase();
-      final matchesSearch = _searchQuery.isEmpty ||
+      final matchesSearch =
+          _searchQuery.isEmpty ||
           p.name.toLowerCase().contains(_searchQuery.toLowerCase());
       return matchesCat && matchesSearch;
     }).toList();
@@ -103,11 +105,12 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             IconButton(
               icon: const Icon(Icons.shopping_cart, color: Colors.white),
-              onPressed: () => Navigator.pushNamed(context, '/cart')
-                  .then((_) => _refresh()),
+              onPressed: () =>
+                  Navigator.pushNamed(context, '/cart').then((_) => _refresh()),
             ),
             IconButton(
-              icon: const Icon(Icons.power_settings_new, color: Colors.white),
+              tooltip: 'Sign out',
+              icon: const Icon(Icons.logout, color: Colors.white),
               onPressed: _confirmLogout,
             ),
           ],
@@ -163,19 +166,23 @@ class _HomeScreenState extends State<HomeScreen> {
                       onTap: () => setState(() => _selectedCategory = cat),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 8),
+                          horizontal: 16,
+                          vertical: 8,
+                        ),
                         decoration: BoxDecoration(
                           color: selected
                               ? AppColors.primaryContainer
                               : AppColors.secondaryFixed,
                           borderRadius: BorderRadius.circular(AppRadius.full),
                         ),
-                        child: Text(cat.toUpperCase(),
-                            style: AppTextStyles.labelBold.copyWith(
-                              color: selected
-                                  ? AppColors.onPrimary
-                                  : AppColors.onSecondaryFixed,
-                            )),
+                        child: Text(
+                          cat.toUpperCase(),
+                          style: AppTextStyles.labelBold.copyWith(
+                            color: selected
+                                ? AppColors.onPrimary
+                                : AppColors.onSecondaryFixed,
+                          ),
+                        ),
                       ),
                     );
                   },
@@ -200,8 +207,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             const SizedBox(height: 12),
                             Text('Failed to load: ${snap.error}'),
                             TextButton(
-                                onPressed: _refresh,
-                                child: const Text('Retry')),
+                              onPressed: _refresh,
+                              child: const Text('Retry'),
+                            ),
                           ],
                         ),
                       );
@@ -212,12 +220,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     }
                     return GridView.builder(
                       gridDelegate:
-                      const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        crossAxisSpacing: AppSpacing.gutter,
-                        mainAxisSpacing: AppSpacing.gutter,
-                        childAspectRatio: 0.78,
-                      ),
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            crossAxisSpacing: AppSpacing.gutter,
+                            mainAxisSpacing: AppSpacing.gutter,
+                            childAspectRatio: 0.78,
+                          ),
                       itemCount: products.length,
                       itemBuilder: (_, i) => ProductCard(
                         product: products[i],

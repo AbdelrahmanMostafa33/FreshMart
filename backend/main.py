@@ -1,15 +1,8 @@
-import hashlib
-import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from database import engine, Base
-from routes import products, cart, orders
-
-
-def _hash_demo_password(password: str) -> str:
-    salt = os.urandom(16)
-    digest = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, 260_000)
-    return f"pbkdf2_sha256${salt.hex()}${digest.hex()}"
+from routes import auth, products, cart, orders
+from security import hash_password
 
 # ──── Create all database tables ────
 Base.metadata.create_all(bind=engine)
@@ -31,6 +24,7 @@ app.add_middleware(
 app.include_router(products.router, prefix="/products", tags=["Products"])
 app.include_router(cart.router, prefix="/cart", tags=["Cart"])
 app.include_router(orders.router, prefix="/orders", tags=["Orders"])
+app.include_router(auth.router, prefix="/auth", tags=["Authentication"])
 
 
 # ──── Root endpoint — test if server is running ────
@@ -55,7 +49,7 @@ def seed_data():
                 # id = 1
                 name="Test Customer",
                 email="customer@test.com",
-                password=_hash_demo_password("123456"),
+                password=hash_password("123456"),
                 role="customer",
                 phone="01012345678",
                 address="Cairo, Egypt",
@@ -64,7 +58,7 @@ def seed_data():
                 # id = 2
                 name="FreshMart Central Vendor",
                 email="vendor1@test.com",
-                password=_hash_demo_password("vendor123"),
+                password=hash_password("vendor123"),
                 role="vendor",
                 phone="01011111111",
                 address="Cairo Market Center",
@@ -73,7 +67,7 @@ def seed_data():
                 # id = 3
                 name="Green Valley Supplier",
                 email="vendor2@test.com",
-                password=_hash_demo_password("vendor123"),
+                password=hash_password("vendor123"),
                 role="vendor",
                 phone="01022222222",
                 address="Giza Agricultural Hub",
@@ -82,7 +76,7 @@ def seed_data():
                 # id = 4
                 name="Daily Harvest Store",
                 email="vendor3@test.com",
-                password=_hash_demo_password("vendor123"),
+                password=hash_password("vendor123"),
                 role="vendor",
                 phone="01033333333",
                 address="Nasr City Branch",
@@ -91,7 +85,7 @@ def seed_data():
                 # id = 5
                 name="Admin User",
                 email="admin@test.com",
-                password=_hash_demo_password("admin123"),
+                password=hash_password("admin123"),
                 role="admin",
                 phone="01000000003",
                 address="FreshMart HQ",
@@ -100,7 +94,7 @@ def seed_data():
                 # id = 6
                 name="Ahmed Mahmoud",
                 email="delivery@test.com",
-                password=_hash_demo_password("delivery123"),
+                password=hash_password("delivery123"),
                 role="delivery",
                 phone="01000000004",
                 address="On the road",

@@ -1,6 +1,6 @@
 # FreshMart
 
-FreshMart is a grocery shopping app built with Flutter and FastAPI. It demonstrates a mobile shopping flow backed by a REST API and SQLite database.
+FreshMart is a grocery shopping app built with Flutter and FastAPI, with a mobile shopping flow backed by a REST API and SQLite database.
 
 ## Features
 
@@ -9,7 +9,7 @@ FreshMart is a grocery shopping app built with Flutter and FastAPI. It demonstra
 - Add products to a cart, change quantities, and remove items.
 - Place cash-on-delivery orders with stock checks.
 - Create, edit, and remove vendor products.
-- Explore customer, vendor, admin, and delivery demo screens.
+- Explore customer shopping, vendor inventory, admin, and delivery interfaces.
 
 ## Tech stack
 
@@ -83,11 +83,11 @@ flutter run --dart-define=API_BASE_URL=http://192.168.1.10:8000
 
 Replace the sample address with your computer's address. Local HTTP is enabled for Android debug builds; use HTTPS for a deployed API.
 
-## Demo roles and scope
+## Accounts and scope
 
-The login screen is a **demo role selector**. It does not validate credentials or create an authenticated session. The seeded customer and vendor IDs are used by the connected shopping and inventory flows.
+Customers can create an account and sign in with email and password. The API stores password hashes and returns the signed-in user's account details. Existing customer, vendor, admin, and delivery accounts are seeded when the database is empty; account creation is currently for customers.
 
-The customer cart, checkout, product catalog, and vendor inventory screens use the API. Registration, admin metrics and reports, user management, order administration, and delivery dashboards are UI demonstrations with sample content. The API currently supports product catalog operations, cart operations, and checkout; it does not provide authentication or admin and delivery workflows.
+The product catalog, customer cart, checkout, and vendor inventory screens use the API. Admin metrics and reports, user management, order administration, and delivery dashboards currently use sample content. Product, cart, and order endpoints do not yet enforce role-based access.
 
 ## API overview
 
@@ -98,6 +98,8 @@ The customer cart, checkout, product catalog, and vendor inventory screens use t
 | `POST` | `/products/add` | Create a product |
 | `PUT` | `/products/{id}` | Update a product |
 | `DELETE` | `/products/{id}` | Delete a product when it has no order history |
+| `POST` | `/auth/register` | Create a customer account |
+| `POST` | `/auth/login` | Verify credentials and return account details |
 | `GET` | `/cart/{user_id}` | Get a user's cart and total |
 | `POST` | `/cart/add` | Add an item to the cart |
 | `PUT` | `/cart/update` | Change a cart item's quantity |
@@ -113,6 +115,6 @@ The customer cart, checkout, product catalog, and vendor inventory screens use t
 
 ## Notes
 
-- Demo role selection and API requests are not protected by authentication.
+- Login and registration verify credentials; other API requests do not enforce role-based access.
 - Payment is cash on delivery; no external payment provider is connected.
 - The app is configured for local development and portfolio review.

@@ -1,25 +1,38 @@
-/// Keeps the selected sample user for local demo flows.
+import '../models/user.dart';
+
 class Session {
-  static int currentUserId = 1;
-  static String currentRole = 'customer';
+  static int currentUserId = 0;
+  static String currentRole = '';
+  static String currentName = '';
+  static String currentEmail = '';
 
-  static void loginAsCustomer() {
-    currentUserId = 1;
-    currentRole = 'customer';
+  static bool get isSignedIn => currentUserId > 0;
+
+  static void signIn(User user) {
+    currentUserId = user.id;
+    currentRole = user.role.toLowerCase();
+    currentName = user.name;
+    currentEmail = user.email;
   }
 
-  static void loginAsVendor() {
-    currentUserId = 2;
-    currentRole = 'vendor';
+  static void signOut() {
+    currentUserId = 0;
+    currentRole = '';
+    currentName = '';
+    currentEmail = '';
   }
 
-  static void loginAsAdmin() {
-    currentUserId = 5;
-    currentRole = 'admin';
-  }
-
-  static void loginAsDelivery() {
-    currentUserId = 6;
-    currentRole = 'delivery';
+  static String get homeRoute {
+    switch (currentRole) {
+      case 'vendor':
+        return '/vendor/products';
+      case 'admin':
+        return '/admin/dashboard';
+      case 'delivery':
+        return '/delivery/dashboard';
+      case 'customer':
+      default:
+        return '/home';
+    }
   }
 }

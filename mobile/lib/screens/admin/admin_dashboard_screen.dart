@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+
+import '../../config/session.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/app_top_bar.dart';
 
@@ -15,8 +17,16 @@ class AdminDashboardScreen extends StatelessWidget {
           onPressed: () {},
         ),
         trailing: IconButton(
-          icon: const Icon(Icons.power_settings_new, color: Colors.white),
-          onPressed: () => Navigator.pushReplacementNamed(context, '/login'),
+          tooltip: 'Sign out',
+          icon: const Icon(Icons.logout, color: Colors.white),
+          onPressed: () {
+            Session.signOut();
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              '/login',
+              (route) => false,
+            );
+          },
         ),
       ),
       body: SingleChildScrollView(
@@ -34,16 +44,24 @@ class AdminDashboardScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('WELCOME BACK',
-                      style: AppTextStyles.labelBold
-                          .copyWith(color: Colors.white.withOpacity(0.8))),
+                  Text(
+                    'WELCOME BACK',
+                    style: AppTextStyles.labelBold.copyWith(
+                      color: Colors.white.withOpacity(0.8),
+                    ),
+                  ),
                   const SizedBox(height: 4),
-                  Text('ADMIN USER',
-                      style: AppTextStyles.h1.copyWith(color: Colors.white)),
+                  Text(
+                    'ADMIN USER',
+                    style: AppTextStyles.h1.copyWith(color: Colors.white),
+                  ),
                   const SizedBox(height: 4),
-                  Text('Manage your platform and monitor activity',
-                      style: AppTextStyles.bodyMd
-                          .copyWith(color: Colors.white.withOpacity(0.9))),
+                  Text(
+                    'Manage your platform and monitor activity',
+                    style: AppTextStyles.bodyMd.copyWith(
+                      color: Colors.white.withOpacity(0.9),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -58,24 +76,44 @@ class AdminDashboardScreen extends StatelessWidget {
               mainAxisSpacing: AppSpacing.gutter,
               childAspectRatio: 1.3,
               children: const [
-                _StatCard(icon: Icons.group, value: '247', label: 'Total Users'),
-                _StatCard(icon: Icons.storefront, value: '12', label: 'Active Vendors'),
-                _StatCard(icon: Icons.receipt_long, value: '38', label: 'Orders Today'),
-                _StatCard(icon: Icons.payments, value: '\$1,847', label: 'Revenue Today'),
+                _StatCard(
+                  icon: Icons.group,
+                  value: '247',
+                  label: 'Total Users',
+                ),
+                _StatCard(
+                  icon: Icons.storefront,
+                  value: '12',
+                  label: 'Active Vendors',
+                ),
+                _StatCard(
+                  icon: Icons.receipt_long,
+                  value: '38',
+                  label: 'Orders Today',
+                ),
+                _StatCard(
+                  icon: Icons.payments,
+                  value: '\$1,847',
+                  label: 'Revenue Today',
+                ),
               ],
             ),
             const SizedBox(height: AppSpacing.lg),
 
             // ───── Quick Actions (WIRED) ─────
-            Text('QUICK ACTIONS',
-                style: AppTextStyles.labelBold
-                    .copyWith(color: AppColors.primaryContainer)),
+            Text(
+              'QUICK ACTIONS',
+              style: AppTextStyles.labelBold.copyWith(
+                color: AppColors.primaryContainer,
+              ),
+            ),
             const SizedBox(height: AppSpacing.sm),
             _ActionRow(
               icon: Icons.manage_accounts,
               title: 'User Management',
               subtitle: 'View and manage all users',
-              onTap: () => Navigator.pushNamed(context, '/admin/user-management'),
+              onTap: () =>
+                  Navigator.pushNamed(context, '/admin/user-management'),
             ),
             const SizedBox(height: AppSpacing.sm),
             _ActionRow(
@@ -94,9 +132,12 @@ class AdminDashboardScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.lg),
 
             // ───── Recent Activity (WIRED) ─────
-            Text('RECENT ACTIVITY',
-                style: AppTextStyles.labelBold
-                    .copyWith(color: AppColors.primaryContainer)),
+            Text(
+              'RECENT ACTIVITY',
+              style: AppTextStyles.labelBold.copyWith(
+                color: AppColors.primaryContainer,
+              ),
+            ),
             const SizedBox(height: AppSpacing.sm),
             Container(
               decoration: BoxDecoration(
@@ -111,8 +152,8 @@ class AdminDashboardScreen extends StatelessWidget {
                     iconColor: AppColors.primaryContainer,
                     title: 'New customer registered',
                     time: '2 minutes ago',
-                    onTap: () => Navigator.pushNamed(
-                        context, '/admin/user-management'),
+                    onTap: () =>
+                        Navigator.pushNamed(context, '/admin/user-management'),
                   ),
                   const Divider(height: 1, color: AppColors.surfaceVariant),
                   _ActivityRow(
@@ -120,8 +161,8 @@ class AdminDashboardScreen extends StatelessWidget {
                     iconColor: AppColors.primaryContainer,
                     title: 'Order #1247 placed',
                     time: '15 minutes ago',
-                    onTap: () => Navigator.pushNamed(
-                        context, '/admin/all-orders'),
+                    onTap: () =>
+                        Navigator.pushNamed(context, '/admin/all-orders'),
                   ),
                   const Divider(height: 1, color: AppColors.surfaceVariant),
                   _ActivityRow(
@@ -129,8 +170,8 @@ class AdminDashboardScreen extends StatelessWidget {
                     iconColor: AppColors.tertiary,
                     title: 'Delivery completed for #1245',
                     time: '1 hour ago',
-                    onTap: () => Navigator.pushNamed(
-                        context, '/admin/all-orders'),
+                    onTap: () =>
+                        Navigator.pushNamed(context, '/admin/all-orders'),
                   ),
                 ],
               ),
@@ -147,8 +188,11 @@ class AdminDashboardScreen extends StatelessWidget {
 class _StatCard extends StatelessWidget {
   final IconData icon;
   final String value, label;
-  const _StatCard(
-      {required this.icon, required this.value, required this.label});
+  const _StatCard({
+    required this.icon,
+    required this.value,
+    required this.label,
+  });
 
   @override
   Widget build(BuildContext context) => Container(
@@ -165,9 +209,12 @@ class _StatCard extends StatelessWidget {
         const SizedBox(height: 4),
         Text(value, style: AppTextStyles.h1),
         const SizedBox(height: 4),
-        Text(label.toUpperCase(),
-            style: AppTextStyles.labelBold
-                .copyWith(color: AppColors.onSurfaceVariant)),
+        Text(
+          label.toUpperCase(),
+          style: AppTextStyles.labelBold.copyWith(
+            color: AppColors.onSurfaceVariant,
+          ),
+        ),
       ],
     ),
   );
@@ -198,7 +245,8 @@ class _ActionRow extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 40, height: 40,
+            width: 40,
+            height: 40,
             decoration: BoxDecoration(
               color: AppColors.primaryContainer.withOpacity(0.1),
               borderRadius: BorderRadius.circular(AppRadius.lg),
@@ -210,13 +258,15 @@ class _ActionRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title.toUpperCase(),
-                    style: AppTextStyles.labelBold),
+                Text(title.toUpperCase(), style: AppTextStyles.labelBold),
                 const SizedBox(height: 4),
-                Text(subtitle,
-                    style: AppTextStyles.bodyMd.copyWith(
-                        fontSize: 12,
-                        color: AppColors.onSurfaceVariant)),
+                Text(
+                  subtitle,
+                  style: AppTextStyles.bodyMd.copyWith(
+                    fontSize: 12,
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                ),
               ],
             ),
           ),
@@ -255,15 +305,17 @@ class _ActivityRow extends StatelessWidget {
               children: [
                 Text(title, style: AppTextStyles.bodyMd),
                 const SizedBox(height: 2),
-                Text(time,
-                    style: AppTextStyles.bodyMd.copyWith(
-                        fontSize: 12,
-                        color: AppColors.onSurfaceVariant)),
+                Text(
+                  time,
+                  style: AppTextStyles.bodyMd.copyWith(
+                    fontSize: 12,
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                ),
               ],
             ),
           ),
-          const Icon(Icons.chevron_right,
-              color: AppColors.outline, size: 18),
+          const Icon(Icons.chevron_right, color: AppColors.outline, size: 18),
         ],
       ),
     ),

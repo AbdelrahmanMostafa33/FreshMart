@@ -21,6 +21,10 @@ class ApiConfig {
   static String updateProduct(int id) => '$baseUrl/products/$id';
   static String deleteProduct(int id) => '$baseUrl/products/$id';
 
+  // Authentication
+  static String get register => '$baseUrl/auth/register';
+  static String get login => '$baseUrl/auth/login';
+
   // Cart
   static String getCart(int userId) => '$baseUrl/cart/$userId';
   static String get addToCart => '$baseUrl/cart/add';

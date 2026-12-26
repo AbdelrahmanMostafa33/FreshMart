@@ -2,7 +2,7 @@
 
 Base URL for local development: `http://127.0.0.1:8000`
 
-The interactive OpenAPI page is available at `/docs` while the backend is running. Requests and responses use JSON. The API has no authentication or role-based authorization; IDs in the examples refer to seed data in a fresh database and can differ in an existing database.
+The interactive OpenAPI page is available at `/docs` while the backend is running. Requests and responses use JSON. Login and registration verify credentials. Other API routes do not enforce role-based authorization; IDs in examples refer to seed data in a fresh database and can differ in an existing database.
 
 ## Health
 
@@ -13,6 +13,37 @@ Returns a short status message when the API is running.
 ```json
 {"message":"FreshMart API is running"}
 ```
+
+## Accounts
+
+### `POST /auth/register`
+
+Creates a customer account. The email must be valid and unique, and the password must contain at least 8 characters. The response contains account details and never returns the password.
+
+```json
+{
+  "name": "Alex Morgan",
+  "email": "alex@example.com",
+  "password": "strong-password",
+  "phone": "01012345678",
+  "address": "Cairo, Egypt"
+}
+```
+
+Returns `409` if the email is already registered and `422` if the request is invalid.
+
+### `POST /auth/login`
+
+Checks an email and password and returns the matching account details.
+
+```json
+{
+  "email": "alex@example.com",
+  "password": "strong-password"
+}
+```
+
+Returns `401` when the email or password is incorrect. Existing account roles are returned so the mobile app can open the matching area.
 
 ## Products
 
@@ -108,10 +139,11 @@ Returns the created order and its items. Returns `404` if the user does not exis
 
 | Status | Meaning |
 | --- | --- |
+| `401` | The email or password is incorrect. |
 | `404` | Requested user, product, or cart item was not found. |
-| `409` | Stock conflict, empty cart, or a product cannot be deleted because it has order history. |
+| `409` | Email already exists, stock conflict, empty cart, or a product cannot be deleted because it has order history. |
 | `422` | Request validation failed, or a supplied vendor ID does not identify a vendor. |
 
 ## Scope
 
-The API currently covers product catalog operations, cart operations, and checkout. Login, registration, admin, and delivery screens are demonstrations and are not backed by API authentication or role-specific endpoints.
+The API covers account registration and sign-in, product catalog operations, cart operations, and checkout. Admin reporting and management, and delivery screens, currently use sample content. Product, cart, and order endpoints still accept user IDs from the client and do not enforce role-based access.

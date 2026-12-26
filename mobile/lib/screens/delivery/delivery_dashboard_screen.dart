@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+
+import '../../config/session.dart';
 import '../../theme/app_theme.dart';
 
 class DeliveryDashboardScreen extends StatefulWidget {
@@ -44,16 +46,23 @@ class _DeliveryDashboardScreenState extends State<DeliveryDashboardScreen> {
                     ),
                     Expanded(
                       child: Center(
-                        child: Text('DELIVERY',
-                            style: AppTextStyles.h2
-                                .copyWith(color: Colors.white)),
+                        child: Text(
+                          'DELIVERY',
+                          style: AppTextStyles.h2.copyWith(color: Colors.white),
+                        ),
                       ),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.power_settings_new,
-                          color: Colors.white),
-                      onPressed: () => Navigator.pushReplacementNamed(
-                          context, '/login'),
+                      tooltip: 'Sign out',
+                      icon: const Icon(Icons.logout, color: Colors.white),
+                      onPressed: () {
+                        Session.signOut();
+                        Navigator.pushNamedAndRemoveUntil(
+                          context,
+                          '/login',
+                          (route) => false,
+                        );
+                      },
                     ),
                   ],
                 ),
@@ -79,34 +88,50 @@ class _DeliveryDashboardScreenState extends State<DeliveryDashboardScreen> {
                   Row(
                     children: [
                       Container(
-                        width: 56, height: 56,
+                        width: 56,
+                        height: 56,
                         decoration: BoxDecoration(
                           color: Colors.white.withOpacity(0.2),
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(Icons.delivery_dining,
-                            color: Colors.white, size: 28),
+                        child: const Icon(
+                          Icons.delivery_dining,
+                          color: Colors.white,
+                          size: 28,
+                        ),
                       ),
                       const SizedBox(width: AppSpacing.md),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('DELIVERY AGENT',
-                                style: AppTextStyles.labelBold.copyWith(
-                                    color: Colors.white.withOpacity(0.8))),
-                            Text('Ahmed Mahmoud',
-                                style: AppTextStyles.h2
-                                    .copyWith(color: Colors.white)),
+                            Text(
+                              'DELIVERY AGENT',
+                              style: AppTextStyles.labelBold.copyWith(
+                                color: Colors.white.withOpacity(0.8),
+                              ),
+                            ),
+                            Text(
+                              'Ahmed Mahmoud',
+                              style: AppTextStyles.h2.copyWith(
+                                color: Colors.white,
+                              ),
+                            ),
                             const SizedBox(height: 4),
                             Row(
                               children: [
-                                const Icon(Icons.star,
-                                    color: Colors.white, size: 14),
+                                const Icon(
+                                  Icons.star,
+                                  color: Colors.white,
+                                  size: 14,
+                                ),
                                 const SizedBox(width: 4),
-                                Text('4.8 rating',
-                                    style: AppTextStyles.bodyMd
-                                        .copyWith(color: Colors.white)),
+                                Text(
+                                  '4.8 rating',
+                                  style: AppTextStyles.bodyMd.copyWith(
+                                    color: Colors.white,
+                                  ),
+                                ),
                               ],
                             ),
                           ],
@@ -125,7 +150,8 @@ class _DeliveryDashboardScreenState extends State<DeliveryDashboardScreen> {
                     child: Row(
                       children: [
                         Container(
-                          width: 12, height: 12,
+                          width: 12,
+                          height: 12,
                           decoration: BoxDecoration(
                             color: _isOnline
                                 ? AppColors.primaryContainer
@@ -135,33 +161,40 @@ class _DeliveryDashboardScreenState extends State<DeliveryDashboardScreen> {
                         ),
                         const SizedBox(width: AppSpacing.sm),
                         Text(
-                            _isOnline
-                                ? 'YOU ARE ONLINE'
-                                : 'YOU ARE OFFLINE',
-                            style: AppTextStyles.labelBold
-                                .copyWith(color: Colors.white)),
+                          _isOnline ? 'YOU ARE ONLINE' : 'YOU ARE OFFLINE',
+                          style: AppTextStyles.labelBold.copyWith(
+                            color: Colors.white,
+                          ),
+                        ),
                         const Spacer(),
                         ElevatedButton(
                           onPressed: () {
                             setState(() => _isOnline = !_isOnline);
-                            _toast(_isOnline
-                                ? 'You are now online'
-                                : 'You are now offline');
+                            _toast(
+                              _isOnline
+                                  ? 'You are now online'
+                                  : 'You are now offline',
+                            );
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.white,
                             foregroundColor: AppColors.tertiary,
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 16, vertical: 4),
+                              horizontal: 16,
+                              vertical: 4,
+                            ),
                             shape: RoundedRectangleBorder(
-                              borderRadius:
-                              BorderRadius.circular(AppRadius.full),
+                              borderRadius: BorderRadius.circular(
+                                AppRadius.full,
+                              ),
                             ),
                           ),
                           child: Text(
-                              _isOnline ? 'GO OFFLINE' : 'GO ONLINE',
-                              style: AppTextStyles.labelBold
-                                  .copyWith(color: AppColors.tertiary)),
+                            _isOnline ? 'GO OFFLINE' : 'GO ONLINE',
+                            style: AppTextStyles.labelBold.copyWith(
+                              color: AppColors.tertiary,
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -181,29 +214,36 @@ class _DeliveryDashboardScreenState extends State<DeliveryDashboardScreen> {
               childAspectRatio: 1.3,
               children: const [
                 _DStatCard(
-                    icon: Icons.inventory_2,
-                    value: '3',
-                    label: 'Active Orders'),
+                  icon: Icons.inventory_2,
+                  value: '3',
+                  label: 'Active Orders',
+                ),
                 _DStatCard(
-                    icon: Icons.check_circle,
-                    value: '12',
-                    label: 'Delivered Today'),
+                  icon: Icons.check_circle,
+                  value: '12',
+                  label: 'Delivered Today',
+                ),
                 _DStatCard(
-                    icon: Icons.payments,
-                    value: '\$87.50',
-                    label: 'Earnings Today'),
+                  icon: Icons.payments,
+                  value: '\$87.50',
+                  label: 'Earnings Today',
+                ),
                 _DStatCard(
-                    icon: Icons.timer,
-                    value: '28m',
-                    label: 'Avg Delivery'),
+                  icon: Icons.timer,
+                  value: '28m',
+                  label: 'Avg Delivery',
+                ),
               ],
             ),
             const SizedBox(height: AppSpacing.lg),
 
             // ───── Quick Actions (WIRED) ─────
-            Text('QUICK ACTIONS',
-                style: AppTextStyles.labelBold
-                    .copyWith(color: AppColors.tertiary)),
+            Text(
+              'QUICK ACTIONS',
+              style: AppTextStyles.labelBold.copyWith(
+                color: AppColors.tertiary,
+              ),
+            ),
             const SizedBox(height: AppSpacing.sm),
             _DActionRow(
               icon: Icons.list_alt,
@@ -242,37 +282,51 @@ class _DeliveryDashboardScreenState extends State<DeliveryDashboardScreen> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(Icons.notifications_active,
-                      color: AppColors.error),
+                  const Icon(
+                    Icons.notifications_active,
+                    color: AppColors.error,
+                  ),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('URGENT: NEW ORDER ASSIGNED',
-                            style: AppTextStyles.labelBold
-                                .copyWith(color: AppColors.error)),
+                        Text(
+                          'URGENT: NEW ORDER ASSIGNED',
+                          style: AppTextStyles.labelBold.copyWith(
+                            color: AppColors.error,
+                          ),
+                        ),
                         const SizedBox(height: 4),
                         Text(
-                            'Order #1247 is ready for pickup at FreshMart Store',
-                            style: AppTextStyles.bodyMd),
+                          'Order #1247 is ready for pickup at FreshMart Store',
+                          style: AppTextStyles.bodyMd,
+                        ),
                         const SizedBox(height: AppSpacing.sm),
                         ElevatedButton(
                           onPressed: () => Navigator.pushNamed(
-                              context, '/delivery/order-details'),
+                            context,
+                            '/delivery/order-details',
+                          ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.error,
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 16, vertical: 6),
+                              horizontal: 16,
+                              vertical: 6,
+                            ),
                             shape: RoundedRectangleBorder(
-                              borderRadius:
-                              BorderRadius.circular(AppRadius.full),
+                              borderRadius: BorderRadius.circular(
+                                AppRadius.full,
+                              ),
                             ),
                           ),
-                          child: Text('VIEW NOW',
-                              style: AppTextStyles.labelBold
-                                  .copyWith(color: Colors.white)),
+                          child: Text(
+                            'VIEW NOW',
+                            style: AppTextStyles.labelBold.copyWith(
+                              color: Colors.white,
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -293,8 +347,11 @@ class _DStatCard extends StatelessWidget {
   final IconData icon;
   final String value;
   final String label;
-  const _DStatCard(
-      {required this.icon, required this.value, required this.label});
+  const _DStatCard({
+    required this.icon,
+    required this.value,
+    required this.label,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -312,9 +369,12 @@ class _DStatCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(value, style: AppTextStyles.h1),
           const SizedBox(height: 4),
-          Text(label.toUpperCase(),
-              style: AppTextStyles.labelBold
-                  .copyWith(color: AppColors.onSurfaceVariant)),
+          Text(
+            label.toUpperCase(),
+            style: AppTextStyles.labelBold.copyWith(
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
         ],
       ),
     );
@@ -352,14 +412,14 @@ class _DActionRow extends StatelessWidget {
         padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
           color: bg,
-          border:
-          filled ? null : Border.all(color: AppColors.surfaceVariant),
+          border: filled ? null : Border.all(color: AppColors.surfaceVariant),
           borderRadius: BorderRadius.circular(AppRadius.xl),
         ),
         child: Row(
           children: [
             Container(
-              width: 40, height: 40,
+              width: 40,
+              height: 40,
               decoration: BoxDecoration(
                 color: iconBg,
                 borderRadius: BorderRadius.circular(AppRadius.lg),
@@ -371,21 +431,27 @@ class _DActionRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title.toUpperCase(),
-                      style: AppTextStyles.labelBold.copyWith(color: fg)),
+                  Text(
+                    title.toUpperCase(),
+                    style: AppTextStyles.labelBold.copyWith(color: fg),
+                  ),
                   const SizedBox(height: 4),
-                  Text(subtitle,
-                      style: AppTextStyles.bodyMd.copyWith(
-                        fontSize: 12,
-                        color: filled
-                            ? Colors.white.withOpacity(0.9)
-                            : AppColors.onSurfaceVariant,
-                      )),
+                  Text(
+                    subtitle,
+                    style: AppTextStyles.bodyMd.copyWith(
+                      fontSize: 12,
+                      color: filled
+                          ? Colors.white.withOpacity(0.9)
+                          : AppColors.onSurfaceVariant,
+                    ),
+                  ),
                 ],
               ),
             ),
-            Icon(Icons.chevron_right,
-                color: filled ? Colors.white : AppColors.outline),
+            Icon(
+              Icons.chevron_right,
+              color: filled ? Colors.white : AppColors.outline,
+            ),
           ],
         ),
       ),

@@ -2,16 +2,14 @@ class User {
   final int id;
   final String name;
   final String email;
-  final String password;
   final String role;
   final String? phone;
   final String? address;
 
-  User({
+  const User({
     required this.id,
     required this.name,
     required this.email,
-    required this.password,
     required this.role,
     this.phone,
     this.address,
@@ -23,23 +21,9 @@ class User {
       id: json['id'],
       name: json['name'],
       email: json['email'],
-      password: json['password'],
-      role: json['role'] ?? 'customer',
+      role: (json['role'] as String? ?? 'customer').toLowerCase(),
       phone: json['phone'],
       address: json['address'],
     );
-  }
-
-  /// Convert User → JSON (for API requests)
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name,
-      'email': email,
-      'password': password,
-      'role': role,
-      'phone': phone,
-      'address': address,
-    };
   }
 }
