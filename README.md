@@ -59,7 +59,7 @@ The API runs at `http://127.0.0.1:8000`. Interactive API docs are at `http://127
 
 ### 2. Start the Flutter app
 
-Use Flutter 3.47 or newer.
+Use Flutter 3.50 or newer and Java 17 or newer for Android builds.
 
 In another terminal:
 
