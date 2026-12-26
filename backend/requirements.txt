@@ -1,4 +1,4 @@
-fastapi
-uvicorn
-sqlalchemy
-pydantic
+fastapi>=0.100,<1
+uvicorn[standard]>=0.23,<1
+sqlalchemy>=2,<3
+pydantic>=2,<3

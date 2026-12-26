@@ -13,10 +13,10 @@ backend/*.db
 backend/.env
 
 # Flutter
-frontend/.dart_tool/
-frontend/build/
-frontend/.flutter-plugins
-frontend/.flutter-plugins-dependencies
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
 
 # IDE
 .idea/

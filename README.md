@@ -1,134 +1,109 @@
 # FreshMart
-[![Ask DeepWiki](https://devin.ai/assets/askdeepwiki.png)](https://deepwiki.com/AbdooMatrix/FreshMart)
 
-FreshMart is a full-stack online grocery store application featuring a cross-platform mobile frontend built with Flutter and a robust backend powered by Python's FastAPI framework. The application is designed to support multiple user roles, including customers, vendors, administrators, and delivery personnel, providing a tailored experience for each.
+FreshMart is a grocery shopping app built with Flutter and FastAPI. It demonstrates a mobile shopping flow backed by a REST API and SQLite database.
 
 ## Features
 
-FreshMart is a feature-rich e-commerce platform with distinct functionalities for different user roles:
+- Browse, search, and filter grocery products.
+- View product details and seller information.
+- Add products to a cart, change quantities, and remove items.
+- Place cash-on-delivery orders with stock checks.
+- Create, edit, and remove vendor products.
+- Explore customer, vendor, admin, and delivery demo screens.
 
-**Customer Experience:**
-- **Product Browsing:** Discover products through a filterable and searchable grid interface.
-- **Product Details:** View detailed information, including price, stock, and vendor details.
-- **Shopping Cart:** Add, update quantities, and remove products from the cart.
-- **Checkout:** A streamlined process to place orders with a specified shipping address.
-- **Order Confirmation:** Receive a detailed summary after a successful order placement.
+## Tech stack
 
-**Vendor Portal:**
-- **Product Management:** Full CRUD (Create, Read, Update, Delete) capabilities for managing product inventory.
+- **Mobile app:** Flutter and Dart
+- **API:** FastAPI and Pydantic
+- **Database:** SQLite with SQLAlchemy
 
-**Admin Dashboard:**
-- **At-a-Glance Metrics:** Monitor key performance indicators like total users, active vendors, daily orders, and revenue.
-- **User Management:** View and manage all user accounts across different roles.
-- **Order Monitoring:** Track all system-wide orders with status filters.
-- **Sales Analytics:** Access reports on sales trends, top-selling products, and other vital statistics.
+## Project layout
 
-**Delivery Panel:**
-- **Agent Dashboard:** View personal performance metrics and manage online/offline status.
-- **Active Order Management:** Accept new assignments, view orders in transit, and access customer and address details.
-- **Delivery Timeline:** Track the progress of an order from assignment to completion.
-- **Mark as Delivered:** Update order status upon successful delivery.
+```text
+FreshMart/
+├── backend/       # FastAPI app, database models, schemas, and routes
+└── mobile/        # Flutter app for Android, iOS, web, and desktop
+```
 
-## Core Technologies
+## Run locally
 
-- **Frontend:**
-  - **Framework:** [Flutter](https://flutter.dev/)
-  - **Language:** [Dart](https://dart.dev/)
-  - **Key Packages:** `http` for API communication, `google_fonts` for typography, `cached_network_image` for efficient image loading.
+### 1. Start the API
 
-- **Backend:**
-  - **Framework:** [FastAPI](https://fastapi.tiangolo.com/)
-  - **Language:** [Python](https://www.python.org/)
-  - **ORM:** [SQLAlchemy](https://www.sqlalchemy.org/)
-  - **Data Validation:** [Pydantic](https://pydantic-docs.helpmanual.io/)
+Use Python 3.10 or newer.
 
-- **Database:**
-  - [SQLite](https://www.sqlite.org/index.html) (for simplicity and ease of setup)
+```bash
+cd backend
+python -m venv venv
+```
 
-## Project Architecture
+Activate the environment:
 
-The application follows a modern client-server architecture:
+```powershell
+# Windows PowerShell
+.\venv\Scripts\Activate.ps1
+```
 
-### Backend (FastAPI)
+```bash
+# macOS or Linux
+source venv/bin/activate
+```
 
-Located in the `/backend` directory, the API server handles all business logic and data persistence.
+Install dependencies and start the server:
 
-- **`main.py`:** The main application entry point. It sets up the FastAPI app, includes routers, and seeds the database with sample data on startup.
-- **`database.py`:** Configures the SQLite database connection using SQLAlchemy.
-- **`/models`:** Defines SQLAlchemy ORM models (`Product`, `User`, `Order`, etc.) that map to database tables.
-- **`/schemas`:** Contains Pydantic models for data validation, serialization, and API request/response structures.
-- **`/crud`:** Implements the core database operations (Create, Read, Update, Delete) for each model.
-- **`/routes`:** Defines the API endpoints for products, cart, and orders, linking HTTP methods to the corresponding CRUD functions.
+```bash
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
 
-### Frontend (Flutter)
+The API runs at `http://127.0.0.1:8000`. Interactive API docs are at `http://127.0.0.1:8000/docs`. The app creates `backend/freshmart.db` and adds sample users and products when the relevant tables are empty.
 
-Located in the `/frontend` directory, the mobile app provides the user interface for all roles.
+### 2. Start the Flutter app
 
-- **`main.dart`:** The application's entry point, which defines the initial route and all navigation routes.
-- **`/config`:** Contains global configuration, including API endpoint URLs (`api_config.dart`) and a mock session manager (`session.dart`).
-- **`/models`:** Defines Dart data classes that mirror the backend's Pydantic schemas.
-- **`/services`:** A layer responsible for making HTTP requests to the backend API and handling data serialization/deserialization.
-- **`/screens`:** Contains all the UI screens, organized into subdirectories based on user role (`customer`, `vendor`, `admin`, `delivery`).
-- **`/widgets`:** A collection of reusable, custom UI components like `ProductCard`, `PrimaryButton`, and `AppTopBar`.
-- **`/theme`:** Centralizes the application's visual style, including colors, typography, and widget themes.
+In another terminal:
 
-## Getting Started
+```bash
+cd mobile
+flutter pub get
+flutter run
+```
 
-To get FreshMart running locally, you'll need to set up both the backend and frontend services.
+The default API address is selected for the platform: Android emulator uses `10.0.2.2`; iOS simulator, web, and desktop use localhost. For a physical device, expose the API on your local network and pass your computer's LAN address:
 
-### Prerequisites
+```bash
+cd backend
+uvicorn main:app --host 0.0.0.0 --reload
+```
 
-- [Python](https://www.python.org/downloads/) 3.8+
-- [Flutter SDK](https://docs.flutter.dev/get-started/install) 3.0+
+```bash
+cd mobile
+flutter run --dart-define=API_BASE_URL=http://192.168.1.10:8000
+```
 
-### Backend Setup
+Replace the sample address with your computer's address. Local HTTP is enabled for Android debug builds; use HTTPS for a deployed API.
 
-1.  **Navigate to the backend directory:**
-    ```sh
-    cd backend
-    ```
+## Demo roles and scope
 
-2.  **Create and activate a virtual environment:**
-    - On Windows:
-      ```sh
-      python -m venv venv
-      .\venv\Scripts\activate
-      ```
-    - On macOS/Linux:
-      ```sh
-      python3 -m venv venv
-      source venv/bin/activate
-      ```
+The login screen is a **demo role selector**. It does not validate credentials or create an authenticated session. The seeded customer and vendor IDs are used by the connected shopping and inventory flows.
 
-3.  **Install dependencies:**
-    ```sh
-    pip install -r requirements.txt
-    ```
+The customer cart, checkout, product catalog, and vendor inventory screens use the API. Registration, admin metrics and reports, user management, order administration, and delivery dashboards are UI demonstrations with sample content. The API currently supports product catalog operations, cart operations, and checkout; it does not provide authentication or admin and delivery workflows.
 
-4.  **Run the server:**
-    ```sh
-    uvicorn main:app --reload
-    ```
-    The API will be available at `http://127.0.0.1:8000`. The server automatically deletes and re-seeds the `freshmart.db` file on startup for a clean state.
+## API overview
 
-### Frontend Setup
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/products` | List products; optionally filter with `vendor_id` |
+| `GET` | `/products/{id}` | Get product details |
+| `POST` | `/products/add` | Create a product |
+| `PUT` | `/products/{id}` | Update a product |
+| `DELETE` | `/products/{id}` | Delete a product when it has no order history |
+| `GET` | `/cart/{user_id}` | Get a user's cart and total |
+| `POST` | `/cart/add` | Add an item to the cart |
+| `PUT` | `/cart/update` | Change a cart item's quantity |
+| `DELETE` | `/cart/remove/{item_id}` | Remove a cart item |
+| `POST` | `/orders/checkout` | Place a cash-on-delivery order |
 
-1.  **Navigate to the frontend directory:**
-    ```sh
-    cd frontend
-    ```
+## Notes
 
-2.  **Get Flutter dependencies:**
-    ```sh
-    flutter pub get
-    ```
-
-3.  **Ensure API Configuration:**
-    The file `frontend/lib/config/api_config.dart` is configured to connect to `http://10.0.2.2:8000`. This is the special IP address for the Android emulator to access the host machine's `localhost`. If you are running on an iOS simulator or a physical device, update the `baseUrl` to your machine's local network IP address.
-
-4.  **Run the application:**
-    ```sh
-    flutter run
-    ```
-
-The application will launch. You can use the buttons on the login screen to switch between `Customer`, `Vendor`, `Admin`, and `Delivery` roles.
+- Demo role selection and API requests are not protected by authentication.
+- Payment is cash on delivery; no external payment provider is connected.
+- The app is configured for local development and portfolio review.

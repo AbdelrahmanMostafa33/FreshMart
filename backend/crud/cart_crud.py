@@ -10,21 +10,25 @@ def get_cart_items(db: Session, user_id: int):
     Joins with Products table to get name, price, and image.
     Calculates subtotal for each item.
     """
-    cart_items = db.query(Cart).filter(Cart.user_id == user_id).all()
+    cart_items = (
+        db.query(Cart, Product)
+        .join(Product, Product.id == Cart.product_id)
+        .filter(Cart.user_id == user_id)
+        .all()
+    )
     result = []
-    for item in cart_items:
-        product = db.query(Product).filter(Product.id == item.product_id).first()
-        if product:
-            result.append({
-                "id": item.id,
-                "user_id": item.user_id,
-                "product_id": item.product_id,
-                "quantity": item.quantity,
-                "product_name": product.name,
-                "product_price": product.price,
-                "product_image": product.image_url,   
-                "subtotal": round(product.price * item.quantity, 2),
-            })
+    for item, product in cart_items:
+        result.append({
+            "id": item.id,
+            "user_id": item.user_id,
+            "product_id": item.product_id,
+            "quantity": item.quantity,
+            "stock": product.stock,
+            "product_name": product.name,
+            "product_price": product.price,
+            "product_image": product.image_url,
+            "subtotal": round(product.price * item.quantity, 2),
+        })
     return result
 
 

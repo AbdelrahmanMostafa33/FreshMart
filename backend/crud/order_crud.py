@@ -4,10 +4,13 @@ from models.order import Order
 from models.order_item import OrderItem
 from models.payment import Payment
 from models.product import Product
+from models.user import User
 from schemas.order_schema import CheckoutRequest
 
 
 def checkout(db: Session, data: CheckoutRequest):
+    if db.query(User).filter(User.id == data.user_id).first() is None:
+        return None, "User not found"
     # ──── STEP 1: Get cart items ────
     cart_items = db.query(Cart).filter(Cart.user_id == data.user_id).all()
     if not cart_items:
@@ -25,11 +28,10 @@ def checkout(db: Session, data: CheckoutRequest):
             return None, f"Product ID {cart_item.product_id} not found"
 
         # Check: is there enough stock?
-        if product.stock < cart_item.quantity:
+        if cart_item.quantity <= 0 or product.stock < cart_item.quantity:
             return None, f"Insufficient stock for '{product.name}'. Available: {product.stock}, Requested: {cart_item.quantity}"
 
-        subtotal = product.price * cart_item.quantity
-        total += subtotal
+        total += round(product.price * cart_item.quantity, 2)
 
         items_to_order.append({
             "product": product,
@@ -64,7 +66,7 @@ def checkout(db: Session, data: CheckoutRequest):
         order_id=order.id,
         amount=order.total_amount,
         method=data.payment_method,
-        status="pending" if data.payment_method == "COD" else "completed",
+        status="pending",
     )
     db.add(payment)
 

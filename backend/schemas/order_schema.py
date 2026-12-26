@@ -1,13 +1,15 @@
-from pydantic import BaseModel
-from typing import Optional, List
+from pydantic import BaseModel, ConfigDict, Field
+from typing import List, Literal, Optional
 from datetime import datetime
 
 
 # Used when customer clicks "Place Order"
 class CheckoutRequest(BaseModel):
-    user_id: int
-    shipping_address: Optional[str] = None
-    payment_method: str = "COD"
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    user_id: int = Field(gt=0)
+    shipping_address: str = Field(min_length=5, max_length=500)
+    payment_method: Literal["COD"] = "COD"
 
 
 # Used inside OrderResponse to show each item
@@ -17,8 +19,7 @@ class OrderItemResponse(BaseModel):
     quantity: int
     price_at_purchase: float
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 # Used when returning the full order to Flutter
@@ -30,7 +31,6 @@ class OrderResponse(BaseModel):
     payment_method: str
     shipping_address: Optional[str] = None
     created_at: datetime
-    items: List[OrderItemResponse] = []
+    items: List[OrderItemResponse] = Field(default_factory=list)
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
