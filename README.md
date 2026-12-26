@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/freshmart_logo.png" alt="FreshMart logo" width="160">
+</p>
+
 # FreshMart
 
 FreshMart is a grocery shopping app built with Flutter and FastAPI, with a mobile shopping flow backed by a REST API and SQLite database.
@@ -11,6 +15,23 @@ FreshMart is a grocery shopping app built with Flutter and FastAPI, with a mobil
 - Create, edit, and remove vendor products.
 - Explore customer shopping, vendor inventory, admin, and delivery interfaces.
 
+## App screens
+
+### Onboarding and authentication
+![Onboarding and authentication screens](docs/screenshots/01_onboarding_auth.png)
+
+### Customer
+![Customer flow screens](docs/screenshots/02_customer_flow.png)
+
+### Vendor
+![Vendor screens](docs/screenshots/03_vendor.png)
+
+### Admin
+![Admin screens](docs/screenshots/04_admin.png)
+
+### Delivery
+![Delivery screens](docs/screenshots/05_delivery.png)
+
 ## Tech stack
 
 - **Mobile app:** Flutter and Dart
@@ -21,8 +42,10 @@ FreshMart is a grocery shopping app built with Flutter and FastAPI, with a mobil
 
 ```text
 FreshMart/
-├── backend/       # FastAPI app, database models, schemas, and routes
-└── mobile/        # Flutter app for Android, iOS, web, and desktop
+├── backend/
+│   └── app/       # FastAPI app, database models, schemas, and routes
+├── mobile/        # Flutter app for Android, iOS, web, and desktop
+└── docs/          # API reference, diagrams, and screenshots
 ```
 
 ## Run locally
@@ -52,7 +75,7 @@ Install dependencies and start the server:
 
 ```bash
 pip install -r requirements.txt
-uvicorn main:app --reload
+uvicorn app.main:app --reload
 ```
 
 The API runs at `http://127.0.0.1:8000`. Interactive API docs are at `http://127.0.0.1:8000/docs`. The app creates `backend/freshmart.db` and adds sample users and products when the relevant tables are empty.
@@ -73,7 +96,7 @@ The default API address is selected for the platform: Android emulator uses `10.
 
 ```bash
 cd backend
-uvicorn main:app --host 0.0.0.0 --reload
+uvicorn app.main:app --host 0.0.0.0 --reload
 ```
 
 ```bash
@@ -111,7 +134,6 @@ The product catalog, customer cart, checkout, and vendor inventory screens use t
 - [Detailed API reference](docs/api_endpoints.md)
 - [Database schema diagram](docs/db_schema.png)
 - [Postman API collection](docs/postman_collection.json)
-- [FreshMart logo](docs/freshmart_logo.png)
 
 ## Notes
 
