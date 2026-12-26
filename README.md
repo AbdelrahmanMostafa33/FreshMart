@@ -102,6 +102,13 @@ The customer cart, checkout, product catalog, and vendor inventory screens use t
 | `DELETE` | `/cart/remove/{item_id}` | Remove a cart item |
 | `POST` | `/orders/checkout` | Place a cash-on-delivery order |
 
+## Team resources
+
+- [Detailed API reference](docs/api_endpoints.md)
+- [Database schema diagram](docs/db_schema.png)
+- [Postman API collection](docs/postman_collection.json)
+- [FreshMart logo](docs/freshmart_logo.png)
+
 ## Notes
 
 - Demo role selection and API requests are not protected by authentication.
