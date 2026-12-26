@@ -22,4 +22,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  # No asset folders needed — all images come from API URLs
+  assets:
+    - assets/images/freshmart_logo.png

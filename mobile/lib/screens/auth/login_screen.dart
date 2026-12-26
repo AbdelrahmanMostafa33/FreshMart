@@ -19,18 +19,12 @@ class LoginScreen extends StatelessWidget {
               child: Column(
                 children: [
                   // ───── Brand Header ─────
-                  Container(
-                    width: 64,
-                    height: 64,
-                    decoration: const BoxDecoration(
-                      color: AppColors.primaryContainer,
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.shopping_cart,
-                      color: Colors.white,
-                      size: 32,
-                    ),
+                  Image.asset(
+                    'assets/images/freshmart_logo.png',
+                    width: 164,
+                    height: 138,
+                    fit: BoxFit.contain,
+                    semanticLabel: 'FreshMart logo',
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   Text(
