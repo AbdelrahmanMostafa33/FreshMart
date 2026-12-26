@@ -91,7 +91,7 @@ class _DeliveryDashboardScreenState extends State<DeliveryDashboardScreen> {
                         width: 56,
                         height: 56,
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.2),
+                          color: Colors.white.withValues(alpha: 0.2),
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(
@@ -108,7 +108,7 @@ class _DeliveryDashboardScreenState extends State<DeliveryDashboardScreen> {
                             Text(
                               'DELIVERY AGENT',
                               style: AppTextStyles.labelBold.copyWith(
-                                color: Colors.white.withOpacity(0.8),
+                                color: Colors.white.withValues(alpha: 0.8),
                               ),
                             ),
                             Text(
@@ -144,7 +144,7 @@ class _DeliveryDashboardScreenState extends State<DeliveryDashboardScreen> {
                   Container(
                     padding: const EdgeInsets.all(AppSpacing.sm),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.1),
+                      color: Colors.white.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(AppRadius.lg),
                     ),
                     child: Row(
@@ -401,8 +401,8 @@ class _DActionRow extends StatelessWidget {
     final bg = filled ? AppColors.tertiary : AppColors.surface;
     final fg = filled ? Colors.white : AppColors.onSurface;
     final iconBg = filled
-        ? Colors.white.withOpacity(0.2)
-        : AppColors.tertiary.withOpacity(0.1);
+        ? Colors.white.withValues(alpha: 0.2)
+        : AppColors.tertiary.withValues(alpha: 0.1);
     final iconColor = filled ? Colors.white : AppColors.tertiary;
 
     return InkWell(
@@ -441,7 +441,7 @@ class _DActionRow extends StatelessWidget {
                     style: AppTextStyles.bodyMd.copyWith(
                       fontSize: 12,
                       color: filled
-                          ? Colors.white.withOpacity(0.9)
+                          ? Colors.white.withValues(alpha: 0.9)
                           : AppColors.onSurfaceVariant,
                     ),
                   ),

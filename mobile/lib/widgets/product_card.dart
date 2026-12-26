@@ -90,10 +90,10 @@ class ProductCard extends StatelessWidget {
     return CachedNetworkImage(
       imageUrl: product.imageUrl!,
       fit: BoxFit.contain,
-      placeholder: (_, __) => const Center(
+      placeholder: (_, _) => const Center(
         child: CircularProgressIndicator(strokeWidth: 2),
       ),
-      errorWidget: (_, __, ___) =>
+      errorWidget: (_, _, _) =>
       const Icon(Icons.broken_image, size: 48, color: AppColors.outline),
     );
   }

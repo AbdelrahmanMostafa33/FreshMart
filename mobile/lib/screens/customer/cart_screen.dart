@@ -34,8 +34,10 @@ class _CartScreenState extends State<CartScreen> {
     if (newQty < 1) return;
     try {
       await CartService.updateQuantity(cartItemId: item.id, quantity: newQty);
+      if (!mounted) return;
       _refresh();
     } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('$e'), backgroundColor: AppColors.error),
       );
@@ -45,8 +47,10 @@ class _CartScreenState extends State<CartScreen> {
   Future<void> _remove(CartItem item) async {
     try {
       await CartService.removeItem(item.id);
+      if (!mounted) return;
       _refresh();
     } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('$e'), backgroundColor: AppColors.error),
       );
@@ -94,7 +98,7 @@ class _CartScreenState extends State<CartScreen> {
                 child: ListView.separated(
                   padding: const EdgeInsets.all(AppSpacing.md),
                   itemCount: cart.items.length,
-                  separatorBuilder: (_, __) =>
+                  separatorBuilder: (_, _) =>
                       const SizedBox(height: AppSpacing.gutter),
                   itemBuilder: (_, i) {
                     final item = cart.items[i];
@@ -154,7 +158,7 @@ class _CartItemTile extends StatelessWidget {
                   ? CachedNetworkImage(
                       imageUrl: item.productImage!,
                       fit: BoxFit.cover,
-                      errorWidget: (_, __, ___) => Container(
+                      errorWidget: (_, _, _) => Container(
                         color: AppColors.surfaceVariant,
                         child: const Icon(
                           Icons.image,

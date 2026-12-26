@@ -51,7 +51,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
                 children: [
                   Text('TOTAL REVENUE THIS WEEK',
                       style: AppTextStyles.labelBold
-                          .copyWith(color: Colors.white.withOpacity(0.8))),
+                          .copyWith(color: Colors.white.withValues(alpha: 0.8))),
                   const SizedBox(height: AppSpacing.sm),
                   Text('\$8,247.50',
                       style: AppTextStyles.h1.copyWith(color: Colors.white)),
@@ -206,7 +206,7 @@ class _Bar extends StatelessWidget {
           heightFactor: heightFraction,
           child: Container(
             decoration: BoxDecoration(
-              color: AppColors.primaryContainer.withOpacity(opacity),
+              color: AppColors.primaryContainer.withValues(alpha: opacity),
               borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
             ),
           ),

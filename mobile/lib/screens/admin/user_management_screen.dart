@@ -80,7 +80,7 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
                         child: ListView.separated(
                           scrollDirection: Axis.horizontal,
                           itemCount: _filters.length,
-                          separatorBuilder: (_, __) =>
+                          separatorBuilder: (_, _) =>
                           const SizedBox(width: AppSpacing.sm),
                           itemBuilder: (_, i) {
                             final active = i == _selectedFilter;

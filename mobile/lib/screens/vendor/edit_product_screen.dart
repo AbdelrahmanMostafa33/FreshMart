@@ -120,7 +120,7 @@ class _EditProductScreenState extends State<EditProductScreen> {
                                   ? CachedNetworkImage(
                                 imageUrl: widget.product.imageUrl!,
                                 fit: BoxFit.cover,
-                                errorWidget: (_, __, ___) => Container(
+                                errorWidget: (_, _, _) => Container(
                                   color: AppColors.surfaceContainer,
                                   child: const Icon(Icons.image),
                                 ),
@@ -141,7 +141,7 @@ class _EditProductScreenState extends State<EditProductScreen> {
                                 const SizedBox(height: AppSpacing.sm),
                                 _label('CATEGORY'),
                                 DropdownButtonFormField<String>(
-                                  value: _category,
+                                  initialValue: _category,
                                   items: _categories
                                       .map((c) => DropdownMenuItem(
                                       value: c, child: Text(c)))

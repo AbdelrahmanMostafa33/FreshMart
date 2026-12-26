@@ -50,6 +50,7 @@ class _ManageProductsScreenState extends State<ManageProductsScreen> {
       );
       if (success) _refresh();
     } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('$e'), backgroundColor: AppColors.error),
       );
@@ -134,7 +135,7 @@ class _ManageProductsScreenState extends State<ManageProductsScreen> {
                       ),
                       child: ListView.separated(
                         itemCount: products.length,
-                        separatorBuilder: (_, __) => const Divider(
+                        separatorBuilder: (_, _) => const Divider(
                           height: 1,
                           color: AppColors.surfaceVariant,
                         ),
@@ -185,7 +186,7 @@ class _AdminProductRow extends StatelessWidget {
                   ? CachedNetworkImage(
                       imageUrl: product.imageUrl!,
                       fit: BoxFit.cover,
-                      errorWidget: (_, __, ___) => Container(
+                      errorWidget: (_, _, _) => Container(
                         color: AppColors.surfaceContainer,
                         child: const Icon(
                           Icons.image,

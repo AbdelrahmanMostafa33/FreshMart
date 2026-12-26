@@ -166,7 +166,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                       const SizedBox(height: AppSpacing.gutter),
                       _label('CATEGORY'),
                       DropdownButtonFormField<String>(
-                        value: _category,
+                        initialValue: _category,
                         hint: const Text('Select a category'),
                         items: _categories
                             .map(

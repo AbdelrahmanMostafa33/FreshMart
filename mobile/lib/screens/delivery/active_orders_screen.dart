@@ -416,7 +416,7 @@ class _InTransitCard extends StatelessWidget {
               ),
               _StatusChip(
                   label: 'On the Way',
-                  bg: AppColors.tertiary.withOpacity(0.15),
+                  bg: AppColors.tertiary.withValues(alpha: 0.15),
                   fg: AppColors.tertiary),
             ],
           ),

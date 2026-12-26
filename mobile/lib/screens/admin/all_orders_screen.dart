@@ -116,7 +116,7 @@ class _AllOrdersScreenState extends State<AllOrdersScreen> {
             child: ListView.separated(
               padding: const EdgeInsets.all(AppSpacing.md),
               itemCount: _orders.length,
-              separatorBuilder: (_, __) =>
+              separatorBuilder: (_, _) =>
               const SizedBox(height: AppSpacing.md),
               itemBuilder: (_, i) => _OrderCard(order: _orders[i]),
             ),
@@ -180,12 +180,12 @@ class _OrderCard extends StatelessWidget {
             padding: const EdgeInsets.all(AppSpacing.md),
             decoration: BoxDecoration(
               color: _isPending
-                  ? AppColors.errorContainer.withOpacity(0.3)
+                  ? AppColors.errorContainer.withValues(alpha: 0.3)
                   : Colors.transparent,
               border: Border(
                   bottom: BorderSide(
                       color: _isPending
-                          ? AppColors.error.withOpacity(0.2)
+                          ? AppColors.error.withValues(alpha: 0.2)
                           : AppColors.surfaceVariant)),
               borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(AppRadius.xl - 1)),
@@ -221,7 +221,7 @@ class _OrderCard extends StatelessWidget {
                       horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                     color: _statusBg,
-                    border: Border.all(color: _statusFg.withOpacity(0.4)),
+                    border: Border.all(color: _statusFg.withValues(alpha: 0.4)),
                     borderRadius: BorderRadius.circular(AppRadius.full),
                   ),
                   child: Text(order.status,
@@ -263,11 +263,11 @@ class _OrderCard extends StatelessWidget {
                   padding: const EdgeInsets.all(AppSpacing.sm),
                   decoration: BoxDecoration(
                     color: _isPending
-                        ? AppColors.errorContainer.withOpacity(0.3)
+                        ? AppColors.errorContainer.withValues(alpha: 0.3)
                         : AppColors.surfaceContainerHigh,
                     border: _isPending
                         ? Border.all(
-                        color: AppColors.error.withOpacity(0.2))
+                        color: AppColors.error.withValues(alpha: 0.2))
                         : null,
                     borderRadius: BorderRadius.circular(AppRadius.lg),
                   ),
@@ -297,7 +297,7 @@ class _OrderCard extends StatelessWidget {
                           color: AppColors.surface,
                           border: Border.all(
                               color: _isPending
-                                  ? AppColors.error.withOpacity(0.3)
+                                  ? AppColors.error.withValues(alpha: 0.3)
                                   : AppColors.surfaceVariant),
                           borderRadius:
                           BorderRadius.circular(AppRadius.lg),

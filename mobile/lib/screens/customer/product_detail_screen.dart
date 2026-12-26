@@ -68,8 +68,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       body: FutureBuilder<Product>(
         future: _future,
         builder: (_, snap) {
-          if (snap.connectionState != ConnectionState.done)
+          if (snap.connectionState != ConnectionState.done) {
             return const Center(child: CircularProgressIndicator());
+          }
           if (snap.hasError) return Center(child: Text('Error: ${snap.error}'));
           final p = snap.data!;
           return Column(
@@ -84,7 +85,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       ? CachedNetworkImage(
                           imageUrl: p.imageUrl!,
                           fit: BoxFit.cover,
-                          errorWidget: (_, __, ___) => const Icon(
+                          errorWidget: (_, _, _) => const Icon(
                             Icons.broken_image,
                             size: 64,
                             color: AppColors.outline,

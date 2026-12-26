@@ -47,7 +47,7 @@ class AdminDashboardScreen extends StatelessWidget {
                   Text(
                     'WELCOME BACK',
                     style: AppTextStyles.labelBold.copyWith(
-                      color: Colors.white.withOpacity(0.8),
+                      color: Colors.white.withValues(alpha: 0.8),
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -59,7 +59,7 @@ class AdminDashboardScreen extends StatelessWidget {
                   Text(
                     'Manage your platform and monitor activity',
                     style: AppTextStyles.bodyMd.copyWith(
-                      color: Colors.white.withOpacity(0.9),
+                      color: Colors.white.withValues(alpha: 0.9),
                     ),
                   ),
                 ],
@@ -248,7 +248,7 @@ class _ActionRow extends StatelessWidget {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: AppColors.primaryContainer.withOpacity(0.1),
+              color: AppColors.primaryContainer.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(AppRadius.lg),
             ),
             child: Icon(icon, color: AppColors.primaryContainer),

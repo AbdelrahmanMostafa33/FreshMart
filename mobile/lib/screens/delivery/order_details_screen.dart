@@ -51,7 +51,7 @@ class DeliveryOrderDetailsScreen extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(AppSpacing.md),
                     decoration: BoxDecoration(
-                      color: AppColors.tertiary.withOpacity(0.15),
+                      color: AppColors.tertiary.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(AppRadius.xl),
                     ),
                     child: Row(
@@ -344,7 +344,7 @@ class DeliveryOrderDetailsScreen extends StatelessWidget {
                           padding: const EdgeInsets.all(AppSpacing.sm),
                           decoration: BoxDecoration(
                             color:
-                            AppColors.errorContainer.withOpacity(0.5),
+                            AppColors.errorContainer.withValues(alpha: 0.5),
                             borderRadius:
                             BorderRadius.circular(AppRadius.lg),
                           ),
@@ -385,8 +385,12 @@ class DeliveryOrderDetailsScreen extends StatelessWidget {
                       duration: Duration(seconds: 2),
                     ),
                   );
+                  final navigator = Navigator.of(context);
+                  final route = ModalRoute.of(context);
                   Future.delayed(const Duration(milliseconds: 800), () {
-                    if (Navigator.canPop(context)) Navigator.pop(context);
+                    if (route?.isCurrent == true && navigator.canPop()) {
+                      navigator.pop();
+                    }
                   });
                 },
                 icon: const Icon(Icons.check_circle, size: 18),

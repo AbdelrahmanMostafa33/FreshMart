@@ -13,7 +13,7 @@ class StockBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: low
             ? AppColors.errorContainer
-            : AppColors.primaryContainer.withOpacity(0.1),
+            : AppColors.primaryContainer.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(AppRadius.full),
       ),
       child: Text(
